@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boddu Nikhitha— Portfolio</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  :root{
+    --cream:#F6F0E6;
+    --cream-2:#EFE6D6;
+    --ink:#241A2F;
+    --maroon:#4E1C2A;
+    --maroon-2:#6B2A3B;
+    --gold:#B98B2A;
+    --gold-soft:#D9B871;
+    --green:#3E6B5E;
+    --line: rgba(36,26,47,0.14);
+    --line-strong: rgba(36,26,47,0.28);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 32px;}
+  ::selection{background:var(--gold-soft); color:var(--ink);}
+
+  @media (prefers-reduced-motion: no-preference){
+    .reveal{opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease;}
+    .reveal.in{opacity:1; transform:translateY(0);}
+  }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--maroon-2);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:20px; height:1px;
+    background:var(--gold);
+    display:inline-block;
+  }
+
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(246,240,230,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{
+    display:flex; justify-content:space-between; align-items:center;
+    height:64px;
+  }
+  .nav-mark{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:19px;
+    letter-spacing:.01em;
+  }
+  .nav-mark span{color:var(--gold);}
+  .nav-links{
+    display:flex; gap:28px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+  }
+  .nav-links a{
+    text-decoration:none;
+    color:var(--ink);
+    opacity:.7;
+    transition:opacity .2s ease;
+    position:relative;
+  }
+  .nav-links a:hover, .nav-links a:focus-visible{opacity:1;}
+  .nav-links a::after{
+    content:"";
+    position:absolute; left:0; bottom:-4px;
+    width:0; height:1px; background:var(--gold);
+    transition:width .25s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+  @media (max-width:640px){ .nav-links{display:none;} }
+
+  header.hero{
+    position:relative;
+    padding:88px 0 96px;
+    overflow:hidden;
+    background:
+      radial-gradient(680px 420px at 82% -10%, rgba(185,139,42,0.16), transparent 60%),
+      var(--cream);
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap:56px;
+    align-items:center;
+  }
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr; gap:40px;}
+  }
+  .hero-name{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(42px, 6vw, 68px);
+    line-height:1.02;
+    letter-spacing:-.01em;
+    margin:18px 0 6px;
+  }
+  .hero-role{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:14px;
+    color:var(--maroon-2);
+    margin-bottom:26px;
+  }
+  .hero-role .sep{color:var(--gold); margin:0 8px;}
+  .hero-bio{
+    font-size:17.5px;
+    max-width:52ch;
+    color:rgba(36,26,47,0.86);
+    margin-bottom:30px;
+  }
+  .hero-loc{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    color:rgba(36,26,47,0.6);
+    display:flex; align-items:center; gap:8px;
+    margin-bottom:30px;
+  }
+  .hero-loc svg{width:13px; height:13px; fill:var(--maroon-2);}
+  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    text-decoration:none;
+    padding:13px 22px;
+    border-radius:2px;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    transition:transform .2s ease, background .2s ease, color .2s ease;
+  }
+  .btn-solid{background:var(--maroon); color:var(--cream);}
+  .btn-solid:hover{background:var(--ink); transform:translateY(-2px);}
+  .btn-outline{border:1px solid var(--line-strong); color:var(--ink);}
+  .btn-outline:hover{border-color:var(--maroon); color:var(--maroon); transform:translateY(-2px);}
+
+  .portrait-wrap{
+    position:relative;
+    justify-self:center;
+  }
+  .portrait-frame{
+    position:relative;
+    width:290px; height:360px;
+    border-radius:4px;
+    overflow:hidden;
+    box-shadow: 0 24px 60px -20px rgba(36,26,47,0.35);
+  }
+  .portrait-frame img{
+    width:100%; height:100%; object-fit:cover; display:block;
+    filter:saturate(1.02);
+  }
+  .portrait-frame::after{
+    content:"";
+    position:absolute; inset:0;
+    border:1px solid rgba(246,240,230,0.5);
+    pointer-events:none;
+  }
+  .portrait-tag{
+    position:absolute;
+    bottom:-18px; left:-18px;
+    background:var(--gold);
+    color:var(--ink);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    padding:9px 14px;
+    box-shadow: 0 10px 24px -8px rgba(185,139,42,0.6);
+  }
+  .portrait-ring{
+    position:absolute;
+    top:-22px; right:-26px;
+    width:70px; height:70px;
+    border:1px solid var(--line-strong);
+    border-radius:50%;
+    z-index:-1;
+  }
+
+  section{padding:88px 0;}
+  .section-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    margin-bottom:48px;
+    gap:20px;
+    flex-wrap:wrap;
+  }
+  .section-title{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(28px, 3.4vw, 38px);
+    margin-top:8px;
+  }
+  .section-note{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:rgba(36,26,47,0.55);
+    max-width:32ch;
+    text-align:right;
+  }
+  @media (max-width:640px){ .section-note{display:none;} }
+
+  .thread-section{background:var(--cream-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .thread{position:relative;}
+  .thread-line{
+    position:absolute;
+    left:11px; top:6px; bottom:6px;
+    width:1px;
+    background:linear-gradient(to bottom, var(--gold), var(--line-strong) 92%);
+  }
+  @media (max-width:640px){ .thread-line{left:7px;} }
+
+  .job{
+    position:relative;
+    padding-left:52px;
+    padding-bottom:56px;
+  }
+  @media (max-width:640px){ .job{padding-left:36px;} }
+  .job:last-child{padding-bottom:0;}
+  .job-node{
+    position:absolute;
+    left:0; top:4px;
+    width:23px; height:23px;
+    border-radius:50%;
+    background:var(--cream-2);
+    border:1.5px solid var(--gold);
+    display:flex; align-items:center; justify-content:center;
+  }
+  @media (max-width:640px){ .job-node{width:15px; height:15px;} }
+  .job-node::after{
+    content:"";
+    width:7px; height:7px;
+    border-radius:50%;
+    background:var(--maroon);
+  }
+  .job-period{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    color:var(--maroon-2);
+    margin-bottom:6px;
+  }
+  .job-role{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:22px;
+    margin-bottom:2px;
+  }
+  .job-org{
+    font-size:15px;
+    color:rgba(36,26,47,0.7);
+    margin-bottom:14px;
+  }
+  .job-org .dot{color:var(--gold); margin:0 6px;}
+  .job ul{
+    padding-left:18px;
+    max-width:60ch;
+  }
+  .job ul li{
+    font-size:15px;
+    color:rgba(36,26,47,0.85);
+    margin-bottom:6px;
+  }
+  .job ul li::marker{color:var(--gold);}
+
+  .skills-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:1px;
+    background:var(--line-strong);
+    border:1px solid var(--line-strong);
+  }
+  @media (max-width:760px){ .skills-grid{grid-template-columns:1fr;} }
+  .skill-card{
+    background:var(--cream);
+    padding:34px 28px;
+    transition:background .25s ease;
+  }
+  .skill-card:hover{background:var(--cream-2);}
+  .skill-index{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--gold);
+    margin-bottom:16px;
+    display:block;
+  }
+  .skill-name{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:19px;
+    margin-bottom:10px;
+  }
+  .skill-desc{
+    font-size:14px;
+    color:rgba(36,26,47,0.68);
+  }
+
+  .cert-list{
+    display:flex;
+    flex-direction:column;
+  }
+  .cert-row{
+    display:grid;
+    grid-template-columns: 90px 1fr auto;
+    align-items:center;
+    gap:20px;
+    padding:20px 0;
+    border-top:1px solid var(--line);
+  }
+  .cert-row:last-child{border-bottom:1px solid var(--line);}
+  @media (max-width:640px){
+    .cert-row{grid-template-columns:1fr; gap:6px; padding:18px 0;}
+  }
+  .cert-mark{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:rgba(36,26,47,0.5);
+    text-transform:uppercase;
+    letter-spacing:.05em;
+  }
+  .cert-name{
+    font-size:16.5px;
+    font-weight:500;
+  }
+  .cert-issuer{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--maroon-2);
+    text-align:right;
+  }
+  @media (max-width:640px){ .cert-issuer{text-align:left;} }
+
+  .edu-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1px;
+    background:var(--line-strong);
+    border:1px solid var(--line-strong);
+  }
+  @media (max-width:700px){ .edu-grid{grid-template-columns:1fr;} }
+  .edu-card{
+    background:var(--cream);
+    padding:32px 30px;
+  }
+  .edu-school{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:18.5px;
+    margin-bottom:8px;
+  }
+  .edu-course{
+    font-size:14.5px;
+    color:rgba(36,26,47,0.7);
+    margin-bottom:14px;
+  }
+  .edu-years{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    color:var(--gold);
+    text-transform:uppercase;
+    letter-spacing:.05em;
+  }
+
+  footer{
+    background:var(--maroon);
+    color:var(--cream);
+    padding:80px 0 40px;
+  }
+  .footer-title{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(32px, 5vw, 50px);
+    max-width:14ch;
+    margin-bottom:28px;
+  }
+  .footer-title span{color:var(--gold-soft);}
+  .footer-links{
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+    margin-bottom:64px;
+  }
+  footer .btn-solid{background:var(--gold); color:var(--ink);}
+  footer .btn-solid:hover{background:var(--gold-soft);}
+  footer .btn-outline{border-color:rgba(246,240,230,0.35); color:var(--cream);}
+  footer .btn-outline:hover{border-color:var(--cream); color:var(--cream);}
+  .footer-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-top:1px solid rgba(246,240,230,0.18);
+    padding-top:24px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    color:rgba(246,240,230,0.55);
+    flex-wrap:wrap;
+    gap:10px;
+  }
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <div class="nav-mark">BODDU NIKHITHA<span>.</span></div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="about">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow reveal in">About</p>
+      <h1 class="hero-name">Boddu<br>Nikhitha</h1>
+      <p class="hero-role">Fundraising Intern <span class="sep">·</span> Digital Marketing <span class="sep">·</span> Data Analysis</p>
+      <p class="hero-loc">
+        <svg viewBox="0 0 24 24"><path d="M12 2C7.6 2 4 5.6 4 10c0 5.4 8 12 8 12s8-6.6 8-12c0-4.4-3.6-8-8-8zm0 11a3 3 0 110-6 3 3 0 010 6z"/></svg>
+        Warangal, Telangana, India
+      </p>
+      <p class="hero-bio">
+        I'm building my foundation in computer science, one skill at a time — from persuading a donor to give, to writing the query that explains why they did. I move comfortably between the human side of outreach and the analytical side of data, and I'm drawn to problems that ask for both. Currently exploring where marketing, data, and software engineering meet.
+      </p>
+      <div class="hero-ctas">
+        <a class="btn btn-solid" href="#contact">Get in touch</a>
+        <a class="btn btn-outline" href="#experience">View experience</a>
+      </div>
+    </div>
+
+    <div class="portrait-wrap">
+      <div class="portrait-ring" aria-hidden="true"></div>
+      <div class="portrait-frame">
+        <img src="nicky.jpg" alt="Nicky">
+      </div>
+      <div class="portrait-tag">Warangal, IN</div>
+    </div>
+  </div>
+</header>
+
+<section class="thread-section" id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Experience</p>
+        <h2 class="section-title">Where I've put in the work</h2>
+      </div>
+      <p class="section-note">Three stops, one direction — toward data, marketing, and impact</p>
+    </div>
+
+    <div class="thread">
+      <div class="thread-line" aria-hidden="true"></div>
+
+      <div class="job reveal">
+        <div class="job-node"></div>
+        <p class="job-period">June 2026 — 1 month</p>
+        <h3 class="job-role">Digital Marketing Specialist</h3>
+        <p class="job-org">Accenture <span class="dot">•</span> Warangal</p>
+        <ul>
+          <li>Learned the fundamentals of digital marketing strategy and channel planning.</li>
+          <li>Worked with display and pay-per-click advertising concepts and campaign structure.</li>
+        </ul>
+      </div>
+
+      <div class="job reveal">
+        <div class="job-node"></div>
+        <p class="job-period">March 2026 — June 2026 · 4 months</p>
+        <h3 class="job-role">Fundraising Intern</h3>
+        <p class="job-org">She Can Foundation <span class="dot">•</span> India</p>
+        <ul>
+          <li>Reached out to potential donors and supporters across online platforms and social networks.</li>
+          <li>Spread awareness about the foundation's mission and encouraged public participation.</li>
+          <li>Engaged donors and promoted the cause through digital outreach.</li>
+          <li>Built skills in fundraising, networking, public relations, leadership, and community engagement.</li>
+        </ul>
+      </div>
+
+      <div class="job reveal">
+        <div class="job-node"></div>
+        <p class="job-period">January 2026 — February 2026 · 2 months</p>
+        <h3 class="job-role">Data Science, CS250 Certification</h3>
+        <p class="job-org">Saylor Academy <span class="dot">•</span> Warangal</p>
+        <ul>
+          <li>Completed the CS250: Python for Data Science certification.</li>
+          <li>Gained hands-on experience in Python programming, data analysis, data visualization, and core data science libraries.</li>
+          <li>Sharpened problem-solving skills and deepened an interest in analytics and technology.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Skills</p>
+        <h2 class="section-title">What I bring to the table</h2>
+      </div>
+      <p class="section-note">The through-line between outreach and analysis</p>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-card">
+        <span class="skill-index">01</span>
+        <h3 class="skill-name">Digital Marketing Media</h3>
+        <p class="skill-desc">Campaign fundamentals, display advertising, and pay-per-click strategy.</p>
+      </div>
+      <div class="skill-card">
+        <span class="skill-index">02</span>
+        <h3 class="skill-name">Decision Sciences</h3>
+        <p class="skill-desc">Turning data and context into clear, defensible decisions.</p>
+      </div>
+      <div class="skill-card">
+        <span class="skill-index">03</span>
+        <h3 class="skill-name">Data Analysis</h3>
+        <p class="skill-desc">Python-based analysis and visualization to find the story in the numbers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="thread-section" id="certifications">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Certifications</p>
+        <h2 class="section-title">Proof of the work</h2>
+      </div>
+      <p class="section-note">Simulations and courses I've completed along the way</p>
+    </div>
+
+    <div class="cert-list">
+      <div class="cert-row">
+        <span class="cert-mark">Sim</span>
+        <span class="cert-name">Software Engineering Job Simulation</span>
+        <span class="cert-issuer">JPMorgan Chase</span>
+      </div>
+      <div class="cert-row">
+        <span class="cert-mark">Cohort</span>
+        <span class="cert-name">Claude — Pragathi, Cohort 9</span>
+        <span class="cert-issuer">Anthropic</span>
+      </div>
+      <div class="cert-row">
+        <span class="cert-mark">Sim</span>
+        <span class="cert-name">GenAI Powered Data Analytics Job Simulation</span>
+        <span class="cert-issuer">Tata</span>
+      </div>
+      <div class="cert-row">
+        <span class="cert-mark">Course</span>
+        <span class="cert-name">Web Design & Development </span>
+        <span class="cert-issuer">SkillIndia</span>
+      </div>
+      <div class="cert-row">
+        <span class="cert-mark">Course</span>
+        <span class="cert-name">Presentation Skills </span>
+        <span class="cert-issuer">tcsiON</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Education</p>
+        <h2 class="section-title">Where it started</h2>
+      </div>
+      <p class="section-note">Two schools, one steady climb toward software</p>
+    </div>
+
+    <div class="edu-grid">
+      <div class="edu-card">
+        <h3 class="edu-school">Balaji Institute of Computer Science and Technology</h3>
+        <p class="edu-course">Undergraduate studies</p>
+        <p class="edu-years">2023 — 2027</p>
+      </div>
+      <div class="edu-card">
+        <h3 class="edu-school">Delta High School</h3>
+        <p class="edu-years">2007 — Oct 2020</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <p class="eyebrow" style="color:var(--gold-soft);">Contact</p>
+    <h2 class="footer-title">Let's build <span>something</span> together.</h2>
+    <div class="footer-links">
+      <a class="btn btn-solid" href="mailto:nikhithanikhitha120@gmail.com">Email me</a>
+      <a class="btn btn-outline" href="https://www.linkedin.com/in/nikhithaboddu-759b3b290" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+    <div class="footer-bottom">
+      <span>Boddu Nikhitha — Warangal, Telangana, India</span>
+      <span>Built with care</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window){
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.15});
+    items.forEach(i=>io.observe(i));
+  } else {
+    items.forEach(i=>i.classList.add('in'));
+  }
+</script>
+
+</body>
+</html>
